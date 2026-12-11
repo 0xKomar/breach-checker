@@ -5,6 +5,7 @@ COPY index.html style.css script.js ./
 RUN htmlhint index.html
 
 FROM nginx:alpine
+LABEL org.opencontainers.image.source="https://github.com/0xKomar/breach-checker"
 LABEL maintainer="Igor Komar"
 LABEL autor="Igor Komar" data="2026-11-06"
 COPY --from=lint /site/ /usr/share/nginx/html/
